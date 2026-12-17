@@ -1,1 +1,10 @@
-fastapi[all]
+PySide6>=6.6,<7
+google-genai>=1.0,<2
+Pillow>=10,<12
+pytesseract>=0.3.10,<0.4
+fastapi>=0.110,<1
+uvicorn[standard]>=0.27,<1
+stripe>=8,<13
+email-validator>=2,<3
+pyinstaller>=6,<7
+python-dotenv>=1,<2
