@@ -1,3 +1,4 @@
+import logging
 import os
 import re
 
@@ -10,6 +11,7 @@ from mistake_book.ai_service import analyze_question, generate_exam
 
 
 load_dotenv()
+logger = logging.getLogger(__name__)
 app = FastAPI(title="Akıllı Hata Defteri Ödeme Servisi")
 stripe.api_key = os.environ.get("STRIPE_SECRET_KEY", "")
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
@@ -56,8 +58,10 @@ def analyze(request: AnalyzeRequest):
             GEMINI_API_KEY, request.question_text, request.subject, request.grade
         )
     except (ValueError, RuntimeError) as error:
+        logger.exception("Gemini analyze request failed")
         raise HTTPException(status_code=502, detail=str(error)) from error
     except Exception as error:
+        logger.exception("Unexpected Gemini analyze failure")
         raise HTTPException(status_code=502, detail="Gemini analizi başarısız oldu.") from error
 
 
@@ -77,8 +81,10 @@ def create_exam(request: ExamRequest):
             request.question_count,
         )
     except (ValueError, RuntimeError) as error:
+        logger.exception("Gemini exam generation failed")
         raise HTTPException(status_code=502, detail=str(error)) from error
     except Exception as error:
+        logger.exception("Unexpected Gemini exam generation failure")
         raise HTTPException(status_code=502, detail="Gemini denemesi oluşturulamadı.") from error
 
 
